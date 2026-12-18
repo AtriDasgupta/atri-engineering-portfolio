@@ -16,9 +16,9 @@ export const projects = [
     note: 'MAHE Mobility Challenge · National Top 60 finalist · Six prediction modes, checkpoint export and PNG/MP4 visualizations',
   },
   {
-    index: '02', status: 'Ongoing', title: 'Industrial-Grade Humanoid Robot',
+    index: '02', status: 'Ongoing', title: 'Booster T1 Humanoid',
     category: 'Humanoid Robotics',
-    description: 'Hands-on work and training with an industrial-grade humanoid robot, supported by the university.',
+    description: 'I work on the Booster T1 humanoid with the Humanoid Club at CRIM LAB, MIT Bengaluru.',
     tags: ['Humanoid Robotics','Robotic Systems'],
   },
   {
@@ -41,7 +41,7 @@ export const projects = [
   },
 ]
 export const skills = [
-  {label:'Programming',values:['Python','C','C++','MATLAB','8051 Assembly']},
+  {label:'Programming',values:['Python','C','C++','MATLAB','ROS 2','8051 Assembly']},
   {label:'AI & Computer Vision',values:['PyTorch','OpenCV','Artificial Intelligence','Model Evaluation']},
   {label:'Robotics & Simulation',values:['Humanoid Robotics','Legged Robotics','SO-101 Robotic Arm','Digital Twinning','Reinforcement-Learning Simulation']},
   {label:'Systems & Tools',values:['Linux','Git','Data Visualization']},

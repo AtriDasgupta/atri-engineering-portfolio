@@ -2,14 +2,16 @@
 
 Single-page, responsive portfolio using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS 4. No analytics, tracking scripts, remote fonts, or third-party UI runtime.
 
+The workcell automatically receives, places, inspects, and dispatches each project. Click it to read the displayed project. Reduced motion presents a stationary card.
+
 ## Requirements
 - Node.js 20.9+ (Node.js 22 LTS recommended), npm, Git
 - Optional: GitHub CLI (`gh`) and Vercel CLI (`vercel`)
 
 ## Start locally (PowerShell, Windows)
 ```powershell
-cd atri-engineering-portfolio
-npm install
+cd atri-engineering-portfolio-main
+npm ci
 Copy-Item .env.example .env.local
 npm run dev
 ```
@@ -75,6 +77,8 @@ Look for `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type
 ## Edit content
 - Projects, links, skills and achievements: `lib/data.ts`
 - Main layout: `app/page.tsx`
+- Project browser and motion controls: `components/portfolio-work.tsx`
+- Workcell drawing and arm poses: `lib/workcell.ts`
 - Colors, grids, responsive design: `app/globals.css`
 - Contact values: `components/contact-link.tsx` (encoded; keep real details out of server markup)
 
@@ -90,7 +94,7 @@ The project descriptions, competition results, dates and metrics are based on At
 ## Portfolio update (October 2026)
 
 - Added an optimized Next.js hero portrait at `public/images/atri-portrait.png` and a trajectory-evaluation figure at `public/images/trajectory-prediction.png`.
-- Added a light/dark appearance toggle in the top navigation. Preference is saved in the browser, while new visitors default to their operating-system appearance setting.
+- Added a light/dark appearance toggle in the top navigation. Preference is saved in the browser, while new visitors now see the dark theme by default.
 - Updated the hero heading to emphasize Atri Dasgupta's name and placed “Engineering intelligent systems” underneath.
 - Expanded programming, AI/computer vision, robotics, and systems skills, including Python, PyTorch, and OpenCV at the portfolio owner's request. Confirm practical proficiency before publishing.
 - Expanded competition and research descriptions using only claims supported by the supplied CV. Research remains clearly labelled in progress.

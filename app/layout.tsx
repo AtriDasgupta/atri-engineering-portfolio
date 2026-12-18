@@ -16,19 +16,19 @@ export default async function RootLayout({ children }: Readonly<{children: React
   // Reading request headers makes nonce-based CSP render per request instead of
   // allowing a statically generated page to ship scripts without the matching nonce.
   const nonce = (await headers()).get('x-nonce') ?? undefined
-  return <html lang="en" suppressHydrationWarning>
+  return <html lang="en" data-theme="dark" suppressHydrationWarning>
     <head>
       <script nonce={nonce} dangerouslySetInnerHTML={{ __html: `(() => {
         try {
           const saved = localStorage.getItem('atri-theme');
           const theme = saved === 'dark' || saved === 'light'
             ? saved
-            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            : 'dark';
           document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme;
         } catch (_) {
-          document.documentElement.dataset.theme = 'light';
-          document.documentElement.style.colorScheme = 'light';
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.style.colorScheme = 'dark';
         }
       })();` }} />
     </head>

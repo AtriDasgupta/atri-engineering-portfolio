@@ -14,17 +14,13 @@ function getStoredTheme(): Theme | null {
   }
 }
 
-function getSystemTheme(): Theme {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
-
 function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme
   document.documentElement.style.colorScheme = theme
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>('light')
+  const [theme, setTheme] = useState<Theme>('dark')
 
   useEffect(() => {
     // The layout script sets the theme before React hydrates. Read that value
@@ -32,7 +28,7 @@ export function ThemeToggle() {
     const current = document.documentElement.dataset.theme as Theme | undefined
     const next = current === 'dark' || current === 'light'
       ? current
-      : getStoredTheme() ?? getSystemTheme()
+      : getStoredTheme() ?? 'dark'
 
     // This is an intentional one-time sync from the pre-hydration DOM theme;
     // the server must render a stable default to avoid a hydration mismatch.
